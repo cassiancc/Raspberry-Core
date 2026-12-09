@@ -6,12 +6,16 @@ import cc.cassian.raspberry.client.config.ModConfigFactory;
 import cc.cassian.raspberry.client.entity.renderer.GrapplingHookRenderer;
 import cc.cassian.raspberry.client.entity.renderer.SwapArrowRenderer;
 import cc.cassian.raspberry.client.model.NetheriteSkilletModel;
+import cc.cassian.raspberry.client.screen.QuarkVaultButtons;
+import cc.cassian.raspberry.client.screen.VaultScreen;
 import cc.cassian.raspberry.events.FlowerGarlandEvent;
 import cc.cassian.raspberry.events.WikiTooltipEvent;
 import cc.cassian.raspberry.registry.BlockSupplier;
 import cc.cassian.raspberry.client.registry.RaspberryItemProperties;
 import cc.cassian.raspberry.registry.RaspberryBlocks;
 import cc.cassian.raspberry.registry.RaspberryEntityTypes;
+import cc.cassian.raspberry.registry.RaspberryMenuTypes;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.BiomeColors;
@@ -41,6 +45,9 @@ public class RaspberryModClient {
         registerModsPage(context);
         MinecraftForge.EVENT_BUS.addListener(FlowerGarlandEvent::tick);
         MinecraftForge.EVENT_BUS.addListener(WikiTooltipEvent::wikiTooltip);
+        if (ModCompat.hasQuark()) {
+            QuarkVaultButtons.register();
+        }
     }
 
     @SubscribeEvent
@@ -88,6 +95,7 @@ public class RaspberryModClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(RaspberryBlocks.TEMPORARY_COBWEB.get(), RenderType.cutout());
+            MenuScreens.register(RaspberryMenuTypes.ITEM_VAULT.get(), VaultScreen::new);
         });
 
         RaspberryItemProperties.register();

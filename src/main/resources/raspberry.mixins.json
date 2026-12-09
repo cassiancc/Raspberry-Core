@@ -21,6 +21,9 @@
     "minecraft.StatsScreenMixin",
     "miningmaster.KnightJumpEnchantmentMixin",
     "naturalist.GlowGoopItemMixin",
+    "quark.ChestSearchingModuleMixin",
+    "quark.GeneralConfigMixin",
+    "quark.MiniInventoryButtonAccessor",
     "spyglass_improvements.MinecraftMixin"
   ],
   "mixins": [
@@ -143,6 +146,7 @@
     "minecraft.RaiderMixin",
     "minecraft.ScreenMixin",
     "minecraft.SilenceServerMixin",
+    "minecraft.SlotAccessor",
     "minecraft.SpawnEggItemMixin",
     "minecraft.SpreadingSnowyDirtBlockMixin",
     "minecraft.ThrowableProjectileMixin",

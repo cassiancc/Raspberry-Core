@@ -2,6 +2,7 @@ package cc.cassian.raspberry;
 
 import cc.cassian.raspberry.client.RaspberryModClient;
 import cc.cassian.raspberry.compat.*;
+import cc.cassian.raspberry.compat.create.vault.VaultInterface;
 import cc.cassian.raspberry.compat.oreganized.OreganizedEvents;
 import cc.cassian.raspberry.compat.oreganized.network.RaspberryOreganizedNetwork;
 import cc.cassian.raspberry.config.ModConfig;
@@ -51,6 +52,7 @@ public final class RaspberryMod {
         RaspberryEntityTypes.ENTITIES.register(eventBus);
         RaspberrySoundEvents.SOUNDS.register(eventBus);
         RaspberryParticleTypes.PARTICLE_TYPES.register(eventBus);
+        RaspberryMenuTypes.MENU_TYPES.register(eventBus);
         // Register event bus listeners.
         if (ModCompat.hasAquaculture()) {
             AquacultureCompat.init();
@@ -72,6 +74,9 @@ public final class RaspberryMod {
             RaspberryOreganizedNetwork.register();
             MinecraftForge.EVENT_BUS.addListener(OreganizedEvents::onItemAttributes);
             MinecraftForge.EVENT_BUS.addListener(OreganizedEvents::onHurtEvent);
+        }
+        if (ModCompat.hasCreate()) {
+            VaultInterface.register();
         }
         if (ModCompat.hasMinersDelight()) {
             MinecraftForge.EVENT_BUS.addListener(MinersDelightCompat::infestedInteract);
