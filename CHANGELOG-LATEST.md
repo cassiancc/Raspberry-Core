@@ -6,6 +6,7 @@
 - Backported allay duplication tag as `raspberry:duplicates_allays`
 - Honeycomb drops are now controlled by a loot table (`raspberry:harvest/beehive`).
 - Bottling beehives for honey can now be disabled.
+- An optional UI for Create Vaults, with Quark sorting support.
 
 ### Changed
 - Atlas now displays a warning if no compatible item is present.
