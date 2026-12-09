@@ -12,15 +12,18 @@ import cc.cassian.raspberry.events.ChangeWeatherEvent;
 import cc.cassian.raspberry.events.DarknessRepairEvent;
 import cc.cassian.raspberry.network.RaspberryNetwork;
 import cc.cassian.raspberry.registry.*;
+import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.block.ComposterBlock;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -105,6 +108,9 @@ public final class RaspberryMod {
 
         event.enqueueWork(RaspberryBlocks::addPottedPlants);
         event.enqueueWork(RaspberryBlocks::addCompostables);
+        if (ModCompat.hasAlloyed()) {
+            DispenserBlock.registerBehavior(ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath("alloyed", "steel_shears")), new ShearsDispenseItemBehavior());
+        }
     }
 
     public static void onLivingHurt(LivingHurtEvent event) {

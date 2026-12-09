@@ -90,6 +90,8 @@ public class ModConfig {
     public int greatblade_slash_damage_bonus = 0;
     public List<String> removedStatistics = List.of();
     public boolean creepersDoNotExplodeInMidAir = true;
+    public boolean beehiveLootTable = true;
+    public boolean beehivesAreNotBottled = true;
 
 	public static void load() {
         if (!Files.exists(configPath())) {

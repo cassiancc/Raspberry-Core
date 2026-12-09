@@ -8,6 +8,7 @@ public final class ModCompat {
         return ModList.get() != null && ModList.get().isLoaded(modId);
     }
 
+    public static boolean hasAlloyed() { return isLoaded("alloyed"); }
     public static boolean hasAllurement() { return isLoaded("allurement"); }
     public static boolean hasAnotherFurniture() { return isLoaded("another_furniture"); }
     public static boolean hasAquaculture() { return isLoaded("aquaculture"); }
