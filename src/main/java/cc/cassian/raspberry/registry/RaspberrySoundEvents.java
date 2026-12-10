@@ -27,6 +27,8 @@ public class RaspberrySoundEvents {
     public static final RegistryObject<SoundEvent> BLOCK_CYCLE = register("event.raspberry.block_cycle");
     public static final RegistryObject<SoundEvent> WEATHER_CYCLE = register("event.raspberry.weather_cycle");
 
+    public static final RegistryObject<SoundEvent> ITEM_VAULT_OPEN = register("block.item_vault.open");
+
     public static final RegistryObject<SoundEvent> MARSHMALLOW_SIZZLE = register("item.marshmallow.sizzle");
     public static final RegistryObject<SoundEvent> MARSHMALLOW_CARAMELIZE = register("item.marshmallow.caramelize");
     public static final RegistryObject<SoundEvent> MARSHMALLOW_CHAR = register("item.marshmallow.char");

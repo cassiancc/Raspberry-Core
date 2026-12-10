@@ -1,12 +1,12 @@
 package cc.cassian.raspberry.compat.create.vault;
 
 import cc.cassian.raspberry.config.ModConfig;
+import cc.cassian.raspberry.registry.RaspberrySoundEvents;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlock;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -55,7 +54,7 @@ public class VaultInterface {
     }
 
     private static boolean blocksOpening(ItemStack stack) {
-        return stack.getItem() instanceof BlockItem || stack.is(WRENCHES) || stack.is(TOOLS_WRENCH)
+        return stack.is(WRENCHES) || stack.is(TOOLS_WRENCH)
                 || CREATE_WRENCH.equals(ForgeRegistries.ITEMS.getKey(stack.getItem()));
     }
 
@@ -69,7 +68,7 @@ public class VaultInterface {
         NetworkHooks.openScreen(player, new SimpleMenuProvider(
                 (id, inventory, p) -> new VaultMenu(id, inventory, handler, viewer -> stillValid(viewer, level, pos, controllerPos, width, length, handler)),
                 level.getBlockState(pos).getBlock().getName()), buf -> buf.writeVarInt(slots));
-        level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.5F, 0.8F + level.random.nextFloat() * 0.1F);
+        level.playSound(null, pos, RaspberrySoundEvents.ITEM_VAULT_OPEN.get(), SoundSource.BLOCKS, 0.5F, 0.8F + level.random.nextFloat() * 0.1F);
     }
 
     private static boolean stillValid(Player player, Level level, BlockPos pos, BlockPos controllerPos, int width, int length, IItemHandler handler) {

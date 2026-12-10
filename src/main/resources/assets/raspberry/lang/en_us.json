@@ -156,6 +156,8 @@
   "config.raspberry.config.create_vaultInterface": "Right-clicking a Create Item Vault opens its inventory.",
   "container.raspberry.item_vault.slots": "%s/%s",
   "container.raspberry.item_vault.search": "Search...",
+  "raspberry.subtitles.block.item_vault.open": "Vault opens",
+  "raspberry.ponder.item_vault_storage.text_2": "Right-Click to access its contents directly",
   "config.raspberry.config.horses_noWander": "Prevent Horse Wandering",
   "config.raspberry.config.horses_noBuck": "Prevent Horse Bucking",
   "config.raspberry.config.horses_stepHeight": "Increase Horse Step Height",

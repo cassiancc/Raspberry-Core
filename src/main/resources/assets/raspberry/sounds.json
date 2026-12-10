@@ -1,4 +1,13 @@
 {
+  "block.item_vault.open": {
+    "sounds": [
+      {
+        "name": "minecraft:block.iron_trapdoor.open",
+        "type": "event"
+      }
+    ],
+    "subtitle": "raspberry.subtitles.block.item_vault.open"
+  },
   "event.raspberry.weather_cycle": {
     "sounds": [
       "ambient/weather/thunder1",
