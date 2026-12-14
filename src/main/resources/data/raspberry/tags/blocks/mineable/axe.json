@@ -4,6 +4,8 @@
     {
       "id": "raspberry:shrub",
       "required": false
-    }
+    },
+    "raspberry:wooden_basket",
+    "raspberry:wooden_scaffolding"
   ]
 }

@@ -131,6 +131,9 @@
   "block.raspberry.molten_steel_cauldron": "Molten Steel Cauldron",
   "block.raspberry.molten_zinc_cauldron": "Molten Zinc Cauldron",
 
+  "block.raspberry.wooden_basket": "Wooden Basket",
+  "block.raspberry.wooden_scaffolding": "Wooden Scaffolding",
+
   "effect.raspberry.aftershock": "Aftershock",
   "effect.raspberry.aftershock.description": "Increases movement & attack speed. Gained from getting struck by lightning while wearing copper armour.",
   "effect.raspberry.infested": "Infested",

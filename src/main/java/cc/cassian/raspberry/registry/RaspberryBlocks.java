@@ -21,6 +21,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import vectorwing.farmersdelight.FarmersDelight;
+import vectorwing.farmersdelight.common.block.BasketBlock;
 import vectorwing.farmersdelight.common.block.SkilletBlock;
 import vectorwing.farmersdelight.common.block.StoveBlock;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -211,6 +212,11 @@ public class RaspberryBlocks {
             () -> new DirectionalSlabBlock(BlockBehaviour.Properties.copy(Blocks.ACACIA_STAIRS)), CreativeModeTab.TAB_BUILDING_BLOCKS);
     public static BlockSupplier FINE_WOOD_WALL = registerBlock("fine_wood" + "_wall",
             () -> new FineWoodWall(BlockBehaviour.Properties.copy(Blocks.ACACIA_STAIRS)), CreativeModeTab.TAB_BUILDING_BLOCKS);
+
+    public static BlockSupplier WOODEN_SCAFFOLDING = registerBlock("wooden_scaffolding", ()-> new ModScaffoldingBlock(BlockBehaviour.Properties.of(Material.DECORATION, MaterialColor.WOOD).noCollission().sound(SoundType.SCAFFOLDING).dynamicShape()), CreativeModeTab.TAB_TOOLS);
+    public static final BlockSupplier WOODEN_BASKET = registerBlock("wooden_basket", () -> new BasketBlock(BlockBehaviour.Properties.of(Material.WOOD).strength(1.5F).sound(SoundType.WOOD)), FarmersDelight.CREATIVE_TAB);
+
+
 
     public static BlockSupplier SHRUB = registerBlock("shrub", ()-> new TallGrassBlock(BlockBehaviour.Properties.of(Material.REPLACEABLE_PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ)), CreativeModeTab.TAB_MISC);
     public static final RegistryObject<Block> POTTED_SHRUB = registerPottedPlant(SHRUB);

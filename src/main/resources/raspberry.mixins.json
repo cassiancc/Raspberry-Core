@@ -145,6 +145,7 @@
     "minecraft.PlayerMixin",
     "minecraft.PointedDripstoneBlockAccessor",
     "minecraft.RaiderMixin",
+    "minecraft.ScaffoldingBlockMixin",
     "minecraft.ScreenMixin",
     "minecraft.SilenceServerMixin",
     "minecraft.SlotAccessor",

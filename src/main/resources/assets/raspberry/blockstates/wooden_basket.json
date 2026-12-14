@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "raspberry:block/wooden_basket",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "raspberry:block/wooden_basket",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "raspberry:block/wooden_basket",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "raspberry:block/wooden_basket",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "raspberry:block/wooden_basket"
+    },
+    "facing=west": {
+      "model": "raspberry:block/wooden_basket",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
