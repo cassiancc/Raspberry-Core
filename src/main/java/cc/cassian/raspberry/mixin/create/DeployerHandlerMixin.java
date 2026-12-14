@@ -26,12 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = DeployerHandler.class, remap = false)
 public class DeployerHandlerMixin {
-    @Inject(method = "safeOnBeehiveUse(Lnet/minecraft/world/level/block/state/BlockState;" +
-                        "Lnet/minecraft/world/level/Level;" +
-                        "Lnet/minecraft/core/BlockPos;" +
-                        "Lnet/minecraft/world/entity/player/Player;" +
-                        "Lnet/minecraft/world/InteractionHand;" +
-                        ")" + "Lnet/minecraft/world/InteractionResult;",
+    @Inject(method = "safeOnBeehiveUse",
             at = @At(value = "HEAD"),
             cancellable = true)
     private static void safeOnBeehiveUseTaggedShears(BlockState state, Level world, BlockPos pos,
@@ -71,13 +66,8 @@ public class DeployerHandlerMixin {
 
     }
 
-    @WrapOperation(method = "safeOnBeehiveUse(Lnet/minecraft/world/level/block/state/BlockState;" +
-            "Lnet/minecraft/world/level/Level;" +
-            "Lnet/minecraft/core/BlockPos;" +
-            "Lnet/minecraft/world/entity/player/Player;" +
-            "Lnet/minecraft/world/InteractionHand;" +
-            ")" + "Lnet/minecraft/world/InteractionResult;",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;", ordinal = 0))
+    @WrapOperation(method = "safeOnBeehiveUse",
+            at = @At(value = "INVOKE", remap = true, target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;", ordinal = 1))
     private static Item disableBottles(ItemStack instance, Operation<Item> original) {
         if(ModConfig.get().beehivesAreNotBottled) {
             return Items.AIR;
