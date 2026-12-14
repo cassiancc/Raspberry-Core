@@ -1,6 +1,7 @@
 package cc.cassian.raspberry.registry;
 
 import cc.cassian.raspberry.ModCompat;
+import cc.cassian.raspberry.blocks.ModScaffoldingBlock;
 import cc.cassian.raspberry.compat.NaturalistCompat;
 import cc.cassian.raspberry.items.*;
 import net.minecraft.world.food.FoodProperties;
@@ -8,6 +9,10 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MaterialColor;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -40,6 +45,7 @@ public class RaspberryItems {
     public static Supplier<Item> CHARRED_MARSHMALLOW_ON_A_STICK = registerItem("charred_marshmallow_on_a_stick", () -> new MarshmallowOnAStickItem(new Item.Properties().food(MarshmallowOnAStickItem.CHARRED_PROPERTIES).tab(CreativeModeTab.TAB_FOOD)));
 
     public static Supplier<Item> NETHERITE_SKILLET = ITEMS.register("netherite_skillet", () -> new NetheriteSkilletItem(RaspberryBlocks.SKILLET.get(), basicItem().stacksTo(1)));
+    public static Supplier<Item> WOODEN_SCAFFOLDING = registerItem("wooden_scaffolding", ()-> new ScaffoldingBlockItem(RaspberryBlocks.WOODEN_SCAFFOLDING.get(), basicItem()));
 
     public static RegistryObject<Item> registerItem(String itemID, Supplier<Item> item) {
         return RaspberryItems.ITEMS.register(itemID, item);

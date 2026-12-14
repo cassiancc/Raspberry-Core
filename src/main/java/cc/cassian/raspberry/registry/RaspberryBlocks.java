@@ -213,7 +213,7 @@ public class RaspberryBlocks {
     public static BlockSupplier FINE_WOOD_WALL = registerBlock("fine_wood" + "_wall",
             () -> new FineWoodWall(BlockBehaviour.Properties.copy(Blocks.ACACIA_STAIRS)), CreativeModeTab.TAB_BUILDING_BLOCKS);
 
-    public static BlockSupplier WOODEN_SCAFFOLDING = registerBlock("wooden_scaffolding", ()-> new ModScaffoldingBlock(BlockBehaviour.Properties.of(Material.DECORATION, MaterialColor.WOOD).noCollission().sound(SoundType.SCAFFOLDING).dynamicShape()), CreativeModeTab.TAB_TOOLS);
+    public static Supplier<Block> WOODEN_SCAFFOLDING = registerBlock("wooden_scaffolding", ()-> new ModScaffoldingBlock(BlockBehaviour.Properties.of(Material.DECORATION, MaterialColor.WOOD).noCollission().sound(SoundType.SCAFFOLDING).dynamicShape()));
     public static final BlockSupplier WOODEN_BASKET = registerBlock("wooden_basket", () -> new BasketBlock(BlockBehaviour.Properties.of(Material.WOOD).strength(1.5F).sound(SoundType.WOOD)), FarmersDelight.CREATIVE_TAB);
 
 
